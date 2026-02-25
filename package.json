@@ -1,0 +1,41 @@
+{
+  "name": "brainplay-arena",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "chess.js": "^1.4.0",
+    "lodash": "^4.17.23",
+    "lucide-react": "^0.575.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-router-dom": "^7.13.1",
+    "react-scripts": "5.0.1",
+    "web-vitals": "^2.1.4"
+  },
+  "scripts": {
+    "start": "tailwindcss -i ./src/index.css -o ./public/output.css --watch & react-scripts start",
+    "build": "tailwindcss -i ./src/index.css -o ./public/output.css && react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "tailwindcss": "^4.2.1"
+  }
+}
