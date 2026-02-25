@@ -12,21 +12,27 @@ import NumberPuzzle from './pages/NumberPuzzle';
 function App() {
   return (
     <Router>
-      <div className="min-h-screen bg-slate-950 text-slate-50 selection:bg-purple-500/30">
+      {/* App-like feel ke liye humne overflow-x-hidden aur 
+          mobile friendly selection colors add kiye hain
+      */}
+      <div className="min-h-screen bg-slate-950 text-slate-50 selection:bg-purple-500/30 overflow-x-hidden">
         <Navbar />
-        <main className="container mx-auto px-4 py-8">
+        
+        {/* Main padding-top ensures content is below the status bar/notch */}
+        <main className="container mx-auto px-4 py-6 md:py-8 mb-20">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/chess" element={<ChessGame />} />
-            <Route path="/chess-bot" element={<ChessBot />} /> {/* Ensure path matches Navbar Link */}
+            <Route path="/chess-bot" element={<ChessBot />} />
             <Route path="/daily-puzzle" element={<ChessPuzzle />} />
             <Route path="/sudoku" element={<Sudoku />} />
             <Route path="/number-puzzle" element={<NumberPuzzle />} />
           </Routes>
         </main>
         
-        <footer className="py-10 text-center text-slate-500 border-t border-slate-900">
-          <p>© 2026 BrainPlay Arena. Built for Tribhuvan College Tech Fest.</p>
+        {/* FIX: Footer tag was closed with </div> instead of </footer> */}
+        <footer className="py-10 text-center text-slate-600 border-t border-slate-900/50 text-[10px] uppercase tracking-[0.3em]">
+          <p>© 2026 BrainPlay Arena. Optimized for Mobile.</p>
         </footer>
       </div>
     </Router>

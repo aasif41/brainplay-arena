@@ -1,1 +1,56 @@
 @import "tailwindcss";
+
+/* 1. GLOBAL PREMIUM THEME SETTINGS */
+:root {
+  /* Deep Navy & Amethyst Palette */
+  --app-bg: #020617;
+  --glass-bg: rgba(15, 23, 42, 0.7);
+  --accent-purple: #8b5cf6;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-950 text-slate-100 antialiased;
+    /* Hardware acceleration for smooth mobile scrolling */
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+    background-color: var(--app-bg);
+  }
+
+  /* 2. CUSTOM SCROLLBAR (Sleek & Thin App Style) */
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-800 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-indigo-600;
+  }
+
+  /* 3. PREMIUM SELECTION COLOR */
+  ::selection {
+    @apply bg-indigo-500/30 text-indigo-200;
+  }
+}
+
+/* 4. UTILITY ANIMATIONS (Har page ke liye) */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-app-load {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+/* 5. GLASSMORPHISM UTILITY */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}

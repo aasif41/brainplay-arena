@@ -1,4 +1,3 @@
-// src/pages/Sudoku.jsx
 import { useState, useEffect } from "react";
 import { generateSudoku, isValid } from "../utils/SudokuLogic";
 import { RotateCcw } from "lucide-react";
@@ -110,10 +109,9 @@ const Sudoku = () => {
         Sudoku Challenge
       </h2>
 
-      <div className="flex flex-col lg:flex-row gap-8 items-start justify-center w-full max-w-5xl">
-        
+      <div className="flex flex-col gap-6 items-center justify-center w-full max-w-5xl">
         <div className="flex flex-col items-center">
-          <p className="mb-2 text-lg font-semibold">
+          <p className="mb-2 text-lg font-semibold border-b border-white/10 pb-1">
             Mistakes:{" "}
             <span className={mistakes >= 2 ? "text-red-500" : "text-purple-400"}>
               {mistakes}/3
@@ -126,8 +124,8 @@ const Sudoku = () => {
             </p>
           )}
 
-          <div className="relative">
-            <div className="grid grid-cols-9 border-2 border-purple-600 bg-slate-800 shadow-2xl">
+          <div className="relative p-1 bg-gradient-to-br from-purple-600/20 to-pink-600/20 rounded-xl shadow-2xl">
+            <div className="grid grid-cols-9 border-2 border-purple-600 bg-slate-800 rounded-lg overflow-hidden">
               {grid.length > 0 &&
                 grid.map((row, rIdx) =>
                   row.map((cell, cIdx) => (
@@ -145,58 +143,34 @@ const Sudoku = () => {
                         ${(rIdx + 1) % 3 === 0 && rIdx !== 8 ? "border-b-4 border-b-purple-600" : ""}
                         ${(cIdx + 1) % 3 === 0 && cIdx !== 8 ? "border-r-4 border-r-purple-600" : ""}
                         ${initial[rIdx]?.[cIdx] !== 0 ? "bg-slate-800 text-purple-300" : "bg-slate-900 text-white"}
-                        ${errors[rIdx]?.[cIdx] ? "bg-red-600/40 text-red-200" : "focus:bg-purple-500/20"}
-                        transition-all`}
+                        ${errors[rIdx]?.[cIdx] ? "bg-red-600/40 text-red-200 animate-pulse" : "focus:bg-purple-500/20"}
+                        transition-all duration-200`}
                     />
                   ))
                 )}
             </div>
 
             {status !== "playing" && (
-              <div className="absolute inset-0 flex items-center justify-center bg-slate-950/95 rounded-lg text-center p-6">
+              <div className="absolute inset-0 flex items-center justify-center bg-slate-950/95 rounded-lg text-center p-6 backdrop-blur-sm z-50">
                 {status === "won" && (
                   <div>
-                    <h3 className="text-3xl font-bold text-green-400 mb-4">
-                      CONGRATULATIONS!
-                    </h3>
-                    <button
-                      onClick={() => startNewGame()}
-                      className="bg-green-600 px-6 py-2 rounded-full font-bold"
-                    >
-                      Play Again
-                    </button>
+                    <h3 className="text-3xl font-bold text-green-400 mb-4 animate-pulse">CONGRATULATIONS!</h3>
+                    <button onClick={() => startNewGame()} className="bg-green-600 px-8 py-3 rounded-full font-bold shadow-lg shadow-green-900/20">Play Again</button>
                   </div>
                 )}
-
                 {status === "lost" && (
                   <div>
-                    <h3 className="text-3xl font-bold text-red-500 mb-4">
-                      GAME OVER
-                    </h3>
-                    <button
-                      onClick={() => startNewGame()}
-                      className="bg-red-600 px-6 py-2 rounded-full font-bold"
-                    >
-                      Try Again
-                    </button>
+                    <h3 className="text-3xl font-bold text-red-500 mb-4 uppercase">Game Over</h3>
+                    <button onClick={() => startNewGame()} className="bg-red-600 px-8 py-3 rounded-full font-bold shadow-lg shadow-red-900/20">Try Again</button>
                   </div>
                 )}
-
                 {status === "mcq" && currentMCQ && (
                   <div className="w-full max-w-xs">
-                    <h3 className="text-xl font-bold text-yellow-400 mb-4">
-                      LIFELINE ACTIVATED!
-                    </h3>
-                    <p className="mb-4">{currentMCQ.q}</p>
+                    <h3 className="text-xl font-bold text-yellow-400 mb-4 uppercase tracking-widest">Lifeline Activated!</h3>
+                    <p className="mb-4 text-sm font-medium italic">"{currentMCQ.q}"</p>
                     <div className="flex flex-col gap-2">
                       {currentMCQ.a.map((opt, i) => (
-                        <button
-                          key={i}
-                          onClick={() => handleMCQAnswer(i)}
-                          className="bg-slate-700 hover:bg-purple-600 py-2 rounded transition"
-                        >
-                          {opt}
-                        </button>
+                        <button key={i} onClick={() => handleMCQAnswer(i)} className="bg-slate-700 hover:bg-purple-600 py-3 rounded-xl transition-all duration-200 border border-white/5 active:scale-95">{opt}</button>
                       ))}
                     </div>
                   </div>
@@ -206,24 +180,27 @@ const Sudoku = () => {
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 w-40 pt-10">
+        {/* CONTROLS SECTION - REPOSITIONED FOR BETTER ACCESSIBILITY */}
+        <div className="flex flex-row md:flex-row lg:flex-row gap-4 w-full justify-center pt-2 px-2">
           <button
             onClick={undoMove}
             disabled={history.length === 0}
-            className="flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 py-3 rounded-xl font-bold"
+            className="flex-1 max-w-[120px] flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 py-3 rounded-2xl font-bold text-xs transition-all active:scale-95 disabled:opacity-30 border border-white/5 shadow-xl"
           >
-            <RotateCcw size={18} /> Undo
+            <RotateCcw size={16} className="text-purple-400" /> Undo
           </button>
-
-          {["Basic", "Advanced", "Pro"].map((d) => (
-            <button
-              key={d}
-              onClick={() => startNewGame(d)}
-              className="bg-slate-900 border border-slate-700 hover:border-purple-500 hover:text-purple-400 py-2 rounded-xl font-bold text-sm transition"
-            >
-              {d}
-            </button>
-          ))}
+          
+          <div className="flex gap-2 flex-wrap justify-center">
+            {["Basic", "Advanced", "Pro"].map((d) => (
+              <button
+                key={d}
+                onClick={() => startNewGame(d)}
+                className="bg-slate-900 border border-slate-800 hover:border-purple-500 hover:bg-purple-500/10 px-4 py-3 rounded-2xl font-bold text-xs transition-all active:scale-95 shadow-lg"
+              >
+                {d}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </div>

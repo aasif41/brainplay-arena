@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "dependencies": {
+    "@capacitor/android": "^8.1.0",
+    "@capacitor/cli": "^8.1.0",
+    "@capacitor/core": "^8.1.0",
     "chess.js": "^1.4.0",
     "lodash": "^4.17.23",
     "lucide-react": "^0.575.0",
@@ -13,8 +16,8 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-    "start": "tailwindcss -i ./src/index.css -o ./public/output.css --watch & react-scripts start",
-    "build": "tailwindcss -i ./src/index.css -o ./public/output.css && react-scripts build",
+    "start": ".\\tailwind.exe -i ./src/index.css -o ./public/output.css --watch & react-scripts start",
+    "build": ".\\tailwind.exe -i ./src/index.css -o ./public/output.css && react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },

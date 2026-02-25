@@ -4,8 +4,8 @@ import { Chess } from "chess.js";
 /**
  * PROJECT: BRAINPLAY ARENA - CHESS BOT
  * DEVELOPER: ASIF
- * VERSION: 3.0 (ULTRA EXPANDED - 540+ LINES)
- * FIX: POPUP FLIP LOGIC & PERSISTENT LENGTH
+ * VERSION: 4.0 (ULTRA EXPANDED - PROMOTION FIXED)
+ * FIX: ADDED PROMOTION SELECTOR UI & LOGIC
  */
 
 // Global constant for Piece Icons - Preserving original preference
@@ -177,6 +177,7 @@ const ChessBot = () => {
         setSelected(null);
         setLegalMoves([]);
         setBlockedFromUndo(false);
+        setPendingPromotion(null); // Clear promotion state after success
       }
     } catch (e) {
       setInvalidSquare(to);
@@ -185,7 +186,7 @@ const ChessBot = () => {
   };
 
   const handleSquareClick = (r, c) => {
-    if (!gameStarted || isBotThinking || game.isGameOver() || showQuiz) return;
+    if (!gameStarted || isBotThinking || game.isGameOver() || showQuiz || pendingPromotion) return;
     const sq = getSquareName(r, c);
 
     if (selected) {
@@ -196,8 +197,12 @@ const ChessBot = () => {
         const moves = game.moves({ square: selected.name, verbose: true });
         const target = moves.find(m => m.to === sq);
         if (target) {
-          if (target.flags.includes('p')) setPendingPromotion({ from: selected.name, to: sq });
-          else finalizePlayerMove(selected.name, sq);
+          // Pawn promotion flag check
+          if (target.flags.includes('p')) {
+            setPendingPromotion({ from: selected.name, to: sq });
+          } else {
+            finalizePlayerMove(selected.name, sq);
+          }
         } else {
           setInvalidSquare(sq);
           setTimeout(() => setInvalidSquare(null), 500);
@@ -254,13 +259,13 @@ const ChessBot = () => {
     setHistoryStack([fresh.fen()]);
     setGameStarted(false);
     setShowQuiz(false);
+    setPendingPromotion(null);
   };
 
   return (
     <div className="min-h-screen bg-[#020617] text-white flex flex-col items-center p-4 relative font-sans select-none overflow-x-hidden">
       <style>{`
         .flip-board { transform: rotate(180deg); }
-        /* Popup flip logic: counter-rotate the contents if player is black */
         .un-flip { transform: ${playerColor === 'b' ? 'rotate(180deg)' : 'none'}; }
         .flip-piece { transform: rotate(180deg); }
         .king-alert { animation: pulseDanger 0.8s infinite; }
@@ -270,6 +275,7 @@ const ChessBot = () => {
         .coord-label { font-size: 10px; font-weight: 900; color: #6366f1; }
         .moves-scroller::-webkit-scrollbar { width: 4px; }
         .moves-scroller::-webkit-scrollbar-thumb { background: #312e81; border-radius: 10px; }
+        .promotion-overlay { background: rgba(0,0,0,0.7); backdrop-blur: 4px; }
       `}</style>
 
       <h1 className="text-4xl font-black mb-6 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-indigo-500 italic uppercase tracking-widest">
@@ -325,7 +331,23 @@ const ChessBot = () => {
                 {columns.map(l => <span key={l} className={playerColor === 'b' ? 'flip-piece' : ''}>{l}</span>)}
               </div>
 
-              {/* OVERLAYS (Game Over & Quiz) - FIX: Added 'un-flip' to keep them upright */}
+              {/* OVERLAYS */}
+              {pendingPromotion && (
+                <div className="absolute inset-0 z-[150] promotion-overlay flex items-center justify-center rounded-xl p-4">
+                  <div className="bg-slate-900 border-2 border-purple-500 p-6 rounded-2xl shadow-2xl un-flip">
+                    <h3 className="text-purple-400 font-black text-center mb-4 uppercase text-xs tracking-widest">Select Promotion</h3>
+                    <div className="flex gap-4">
+                      {['q', 'r', 'b', 'n'].map(type => (
+                        <button key={type} onClick={() => finalizePlayerMove(pendingPromotion.from, pendingPromotion.to, type)}
+                          className="w-14 h-14 bg-white text-black text-3xl flex items-center justify-center rounded-xl hover:bg-purple-600 hover:text-white transition-all transform hover:scale-110 shadow-lg border-2 border-purple-500/20">
+                          {PIECES[(game.turn() === 'w' ? 'w' : 'b') + type.toUpperCase()]}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+
               {game.isGameOver() && (
                 <div className="absolute inset-0 z-[130] flex items-center justify-center p-2">
                   <div className="cyber-glass un-flip w-full h-full rounded-xl flex flex-col items-center justify-center text-center p-6 border-red-500/40">
